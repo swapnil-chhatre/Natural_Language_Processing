@@ -1,0 +1,1 @@
+Alice Smith. Senior Python Developer. I have 5 years of experience building scalable backends using Python and FastAPI. Expert in PostgreSQL and AWS (EC2, S3, Lambda). I use Docker for containerization and have worked with Kubernetes.

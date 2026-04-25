@@ -1,0 +1,1 @@
+We are looking for a Senior Python Developer with experience in FastAPI, PostgreSQL, and AWS. Knowledge of Docker and Kubernetes is a plus. Candidates should have experience building REST APIs and microservices.

@@ -1,0 +1,1 @@
+Bob Jones. Frontend Developer. Specialist in Javascript, React, and Angular. I build beautiful user interfaces with CSS and HTML. I have some experience with Node.js and MongoDB. I use Git for version control.

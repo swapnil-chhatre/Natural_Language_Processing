@@ -1,0 +1,1 @@
+Charlie Brown. Data Scientist. Expert in Machine Learning and NLP. I use Python, PyTorch, and TensorFlow for building models. I have experience with SQL and Data Science pipelines on Azure.

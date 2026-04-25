@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html ng-app="resumeMatcherApp">
+<head>
+    <title>Resume-Job Matcher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="MainController">
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Resume-Job Matcher</h1>
+        
+        <div class="card p-4 shadow-sm mb-4">
+            <h3>Match New Resumes</h3>
+            <form ng-submit="matchResumes()">
+                <div class="mb-3">
+                    <label class="form-label">Job Description</label>
+                    <textarea class="form-control" ng-model="jobDescription" rows="5" placeholder="Paste job description here..." required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Upload Resumes (PDF or TXT)</label>
+                    <input type="file" class="form-control" id="resumeFiles" multiple required>
+                </div>
+                <button type="submit" class="btn btn-primary" ng-disabled="loading">
+                    <span ng-show="loading" class="spinner-border spinner-border-sm"></span>
+                    {{ loading ? 'Matching...' : 'Match Resumes' }}
+                </button>
+            </form>
+        </div>
+
+        <div ng-if="results.length > 0">
+            <h3>Match Results</h3>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Rank</th>
+                            <th>Candidate</th>
+                            <th>Overall Score</th>
+                            <th>Skills Found</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="res in results">
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ res.candidate_name }}</td>
+                            <td><strong>{{ (res.score * 100).toFixed(2) }}%</strong></td>
+                            <td>
+                                <span ng-repeat="skill in res.skills" class="badge bg-info me-1">{{ skill }}</span>
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    Semantic: {{ (res.semantic_sim * 100).toFixed(1) }}% | 
+                                    TF-IDF: {{ (res.tfidf_sim * 100).toFixed(1) }}%
+                                </small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h3>Recent Matches from Database</h3>
+            <button class="btn btn-secondary btn-sm mb-3" ng-click="fetchRecent()">Refresh History</button>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center" ng-repeat="item in history">
+                    <div>
+                        <strong>{{ item.candidate_name }}</strong> matched with score <strong>{{ (item.score * 100).toFixed(2) }}%</strong>
+                        <br>
+                        <small class="text-muted">Skills: {{ item.skills.join(', ') }}</small>
+                    </div>
+                    <span class="badge bg-primary rounded-pill">{{ item.created_at | date:'short' }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
